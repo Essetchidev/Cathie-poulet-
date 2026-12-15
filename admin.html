@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d93a05">
+<title>Cathie Poulet — Gestion</title>
+<style>
+:root{--or:#e23d08;--or2:#b82e04;--ja:#ffd000;--ja2:#fff3bf;--noir:#17120e;--gris:#6d5f4e;--fond:#fbf5e6;--carte:#fff;--bord:#17120e;--vert:#16a34a;--rouge:#c4150f;--bleu:#1d4ed8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--noir);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.haut{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#ff5a14,var(--or2));color:#fff;border-bottom:4px solid var(--ja);display:flex;align-items:center;gap:10px;padding:12px 14px}
+header.haut h1{font-size:19px;flex:1;line-height:1.15}
+header.haut small{display:block;font-weight:600;font-size:12px;opacity:.9}
+.ib{position:relative;appearance:none;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.pt{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:99px;background:var(--ja);color:var(--noir);font:800 12px/22px system-ui;text-align:center;border:2px solid var(--noir);padding:0 4px}
+main{max-width:720px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.carte{background:var(--carte);border:3px solid var(--bord);border-radius:16px;box-shadow:4px 4px 0 var(--noir);padding:14px;min-width:0}
+.carte h2{font-size:18px;margin-bottom:8px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--ja);border:3px solid var(--bord);border-radius:14px;padding:12px;box-shadow:3px 3px 0 var(--noir)}
+.kpi b{display:block;font-size:24px;line-height:1.1;overflow-wrap:anywhere}
+.kpi span{font-size:13px;font-weight:700}
+.kpi small{display:block;font-size:12px;margin-top:2px}
+.mut{color:var(--gris);font-size:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:4px solid var(--noir);padding-bottom:env(safe-area-inset-bottom,0)}
+.nav button{appearance:none;border:0;background:#fff;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:12px;cursor:pointer;position:relative}
+.nav button span:first-child{font-size:22px}
+.nav button[aria-current=page]{background:var(--ja)}
+.nav .pt{top:2px;right:calc(50% - 30px)}
+.btn{appearance:none;border:3px solid var(--noir);background:var(--or);color:#fff;font-weight:800;border-radius:12px;padding:12px 16px;min-height:48px;box-shadow:0 4px 0 var(--noir);cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--noir)}
+.btn.sec{background:#fff;color:var(--noir)}
+.btn.vert{background:var(--vert)}
+.btn.nr{background:var(--noir)}
+.btn.dan{background:#fff;color:var(--rouge);border-color:var(--rouge);box-shadow:0 4px 0 var(--rouge)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.p{min-height:40px;padding:8px 12px;font-size:14px}
+.rang{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rang.bas{margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{appearance:none;flex:none;border:2px solid var(--noir);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--noir);color:var(--ja)}
+label.ch{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=number],input[type=time],input[type=date],select,textarea{width:100%;border:3px solid var(--noir);border-radius:12px;padding:11px 12px;background:#fff;min-height:48px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.ligne{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:2px dashed #d9c9a5}
+.ligne:first-child{border-top:0}
+.ligne>div{min-width:0;flex:1}
+.ligne>.photo{flex:none;width:58px}
+.ligne b{overflow-wrap:anywhere}
+.cmd{display:block;width:100%;text-align:left;appearance:none;background:#fff;border:3px solid var(--noir);border-radius:14px;box-shadow:3px 3px 0 var(--noir);padding:12px;cursor:pointer}
+.cmd+.cmd{margin-top:12px}
+.cmd .tt{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.st{display:inline-block;border:2px solid var(--noir);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800}
+.st-recue{background:var(--ja)}.st-confirmee{background:#bfdbfe}.st-terminee{background:#bbf7d0}.st-refusee{background:#fecaca}
+.pay{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;background:#e5e7eb}
+.pay.ok{background:#bbf7d0}
+.photo{width:58px;height:58px;flex:none;border-radius:12px;border:3px solid var(--noir);background:var(--ja2);display:grid;place-items:center;font-size:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.stock{display:flex;align-items:center;gap:8px}
+.stock b{min-width:34px;text-align:center;font-size:20px}
+.stock button{width:44px;height:44px;border-radius:50%;border:3px solid var(--noir);background:#fff;font-size:22px;font-weight:800;cursor:pointer}
+.bd{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800;margin-right:4px;border:2px solid var(--noir)}
+.bd.star{background:var(--ja)}.bd.faible{background:#fed7aa}.bd.zero{background:#fecaca}.bd.off{background:#e5e7eb}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(23,18,14,.65);display:flex;align-items:flex-end;justify-content:center}
+#modal[hidden]{display:none}
+.feuille{background:var(--fond);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border:4px solid var(--noir);border-bottom:0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0));box-shadow:0 -6px 0 var(--ja)}
+.feuille>h2{font-size:20px;margin-bottom:10px;padding-right:48px}
+.x{position:absolute;right:calc(50% - 360px + 12px);margin-top:-2px}
+@media(max-width:744px){.x{right:12px}}
+.xb{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:50%;border:3px solid var(--noir);background:#fff;font-size:20px;font-weight:800;cursor:pointer;margin:-4px -2px 0 8px}
+table.t{width:100%;border-collapse:collapse}
+table.t td,table.t th{padding:6px 4px;text-align:left;border-bottom:1px solid #d9c9a5;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
+.recu{background:#fff;border:3px dashed var(--noir);border-radius:10px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.recu h3{text-align:center;font-size:18px}
+.recu .c{text-align:center}
+.recu hr{border:0;border-top:2px dashed var(--noir);margin:10px 0}
+.recu .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+#toast{position:fixed;left:12px;right:12px;bottom:92px;z-index:80;display:flex;justify-content:center;pointer-events:none}
+#toast div{background:var(--noir);color:var(--ja);border-radius:12px;padding:12px 16px;font-weight:700;max-width:560px;box-shadow:0 4px 0 var(--or)}
+#toast div.err{background:var(--rouge);color:#fff;box-shadow:0 4px 0 var(--noir)}
+.conn{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#ff5a14,var(--or2))}
+.conn .carte{width:100%;max-width:420px}
+.conn h1{font-size:24px;margin-bottom:4px}
+.err-l{color:var(--rouge);font-weight:700;margin-top:10px}
+.sep{height:2px;background:#d9c9a5;margin:14px 0;border:0}
+.jour{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.jour .o{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:700}
+.jour .o input{width:24px;height:24px}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:44px;height:44px;border-radius:50%;border:3px solid var(--noir);background:#fff;font-size:22px;font-weight:800;cursor:pointer}
+.q b{min-width:28px;text-align:center;font-size:20px}
+.notif{padding:10px 0;border-top:2px dashed #d9c9a5}
+.notif.nl{font-weight:800}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<noscript><p style="padding:16px">Active JavaScript pour utiliser cette page.</p></noscript>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ============ Outils ============ */
+const CFG = window.CONFIG || {};
+const base = (CFG.url || "").replace(/\/+$/, "");
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const F = n => Number(n || 0).toLocaleString("fr-FR").replace(/[  ]/g, " ") + " F";
+const quand = s => s ? new Date(s).toLocaleString("fr-FR", { timeZone: "Africa/Abidjan", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+const jourFr = s => s ? new Date(s + "T12:00:00Z").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+const MODES = ["Wave", "Orange Money", "MTN MoMo", "Moov Money", "Espèces sur place"];
+const SLUG = { "Reçue": "recue", "Confirmée": "confirmee", "Refusée": "refusee", "Terminée": "terminee" };
+const badgeSt = s => `<span class="st st-${SLUG[s]}">${esc(s)}</span>`;
+const D = { produits: [], commandes: [], clients: [], notifs: [], horaires: [], fermetures: [], param: {}, stats: null };
+let vue = "tableau", filtre = "traiter", cherche = "", pret = false;
+
+let toastT;
+function toast(msg, err) {
+  const t = $("#toast");
+  t.innerHTML = `<div class="${err ? "err" : ""}">${esc(msg)}</div>`;
+  clearTimeout(toastT); toastT = setTimeout(() => t.innerHTML = "", err ? 6000 : 3000);
+}
+
+/* ============ Connexion à Supabase (aucune clé secrète ici) ============ */
+let session = null;
+try { session = JSON.parse(localStorage.getItem("cp_session")); } catch {}
+function garder(d) {
+  session = d && { access: d.access_token, refresh: d.refresh_token, expires: Date.now() + (d.expires_in || 3600) * 1000, id: d.user?.id, email: d.user?.email };
+  try { session ? localStorage.setItem("cp_session", JSON.stringify(session)) : localStorage.removeItem("cp_session"); } catch {}
+}
+async function requete(path, { method = "GET", body, headers = {}, token } = {}) {
+  const h = { apikey: CFG.key, ...headers };
+  if (token) h.Authorization = "Bearer " + token;
+  let payload = body;
+  if (body !== undefined && !(body instanceof Blob)) { h["Content-Type"] = "application/json"; payload = JSON.stringify(body); }
+  let res;
+  try { res = await fetch(base + path, { method, headers: h, body: payload }); }
+  catch { throw new Error("Pas de connexion internet."); }
+  if (!res.ok) {
+    const info = await res.json().catch(() => ({}));
+    const e = new Error(info.msg || info.error_description || info.message || "Erreur du serveur (" + res.status + ")");
+    e.status = res.status; throw e;
+  }
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+let renouv = null;
+async function jeton() {
+  if (!session) throw new Error("Reconnecte-toi.");
+  if (Date.now() > session.expires - 60000) {
+    renouv ||= requete("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: session.refresh } })
+      .then(garder).catch(e => { if (e.status === 400 || e.status === 401) garder(null); throw e; }).finally(() => renouv = null);
+    await renouv;
+  }
+  return session.access;
+}
+const api = async (path, o = {}) => requete(path, { ...o, token: await jeton() });
+const lire = (table, q) => api(`/rest/v1/${table}?${q}`);
+const rpc = (nom, args) => api("/rest/v1/rpc/" + nom, { method: "POST", body: args || {} });
+const ecrire = (table, q, body, method = "PATCH") => api(`/rest/v1/${table}${q ? "?" + q : ""}`, { method, body, headers: { Prefer: "return=representation" } });
+const fusion = (table, rows) => api(`/rest/v1/${table}`, { method: "POST", body: rows, headers: { Prefer: "resolution=merge-duplicates,return=minimal" } });
+const urlPhoto = p => p ? `${base}/storage/v1/object/public/produits/${encodeURIComponent(p)}` : "";
+
+/* ============ Chargement ============ */
+async function charger(silencieux) {
+  try {
+    const [produits, commandes, clients, notifs, horaires, fermetures, param, stats] = await Promise.all([
+      lire("produits", "select=*&order=ordre.asc,nom.asc"),
+      lire("commandes", "select=*,lignes_commande(*)&order=cree_le.desc&limit=1000"),
+      lire("clients", "select=*&order=nom.asc&limit=1000"),
+      lire("notifications", "select=*&order=cree_le.desc&limit=50"),
+      lire("horaires", "select=*&order=jour.asc"),
+      lire("fermetures", "select=*&order=jour.asc"),
+      lire("parametres", "select=*"),
+      rpc("statistiques")]);
+    Object.assign(D, { produits, commandes, clients, notifs, horaires, fermetures, stats });
+    D.param = Object.fromEntries(param.map(p => [p.cle, p.valeur]));
+    return true;
+  } catch (e) { if (!silencieux) toast(e.message, true); return false; }
+}
+const seuil = () => Number(D.param.seuil_stock_bas ?? 5);
+const nonLues = () => D.notifs.filter(n => !n.lue).length;
+const aTraiter = () => D.commandes.filter(c => c.statut === "Reçue").length;
+
+/* ============ Fenêtre (feuille du bas) ============ */
+function ouvrir(titre, html) {
+  const m = $("#modal");
+  m.innerHTML = `<div class="feuille" role="dialog" aria-modal="true" aria-label="${esc(titre)}"><button class="xb" data-act="fermer" aria-label="Fermer">✕</button><h2>${esc(titre)}</h2>${html}</div>`;
+  m.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function fermer() { $("#modal").hidden = true; $("#modal").innerHTML = ""; document.body.style.overflow = ""; }
+const ouverte = () => !$("#modal").hidden;
+function demander(texte, oui = "Confirmer") {
+  return new Promise(res => {
+    ouvrir("Confirmation", `<p>${esc(texte)}</p><div class="rang bas"><button class="btn sec" data-act="non">Annuler</button><button class="btn" data-act="oui">${esc(oui)}</button></div>`);
+    const fin = v => { document.removeEventListener("click", ecoute, true); fermer(); res(v); };
+    const ecoute = e => { const a = e.target.closest("[data-act]")?.dataset.act; if (a === "oui" || a === "non" || a === "fermer") { e.stopPropagation(); fin(a === "oui"); } };
+    document.addEventListener("click", ecoute, true);
+  });
+}
+
+/* ============ Écran de connexion ============ */
+function ecranConnexion(msg, mode) {
+  document.body.style.paddingBottom = "0";
+  $("#app").innerHTML = `<div class="conn"><form class="carte" id="fconn" novalidate>
+    <h1>🍗 Cathie Poulet</h1><p class="mut">Espace de gestion</p>
+    ${!CFG.url || !CFG.key ? '<p class="err-l">config.js est vide : ajoute l\'adresse et la clé du projet.</p>' : ""}
+    ${mode === "nouveau" ? `<label class="ch" for="mp1">Nouveau mot de passe (8 caractères minimum)</label><input id="mp1" type="password" autocomplete="new-password">
+      <label class="ch" for="mp2">Répète le mot de passe</label><input id="mp2" type="password" autocomplete="new-password">
+      <div class="rang bas"><button class="btn" type="submit" data-act="nouveauMdp">Enregistrer</button></div>` :
+    `<label class="ch" for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="username" inputmode="email">
+      <label class="ch" for="mp">Mot de passe</label><input id="mp" type="password" autocomplete="current-password">
+      <div class="rang bas"><button class="btn" type="submit" data-act="connexion">Se connecter</button><button class="btn sec p" type="button" data-act="oublie">Mot de passe oublié ?</button></div>`}
+    <p class="err-l" id="errc" role="alert">${esc(msg || "")}</p></form></div>`;
+}
+function erreurConnexion(m) { const e = $("#errc"); if (e) e.textContent = m; }
+
+/* ============ Rendu général ============ */
+const NAV = [["tableau", "📊", "Tableau"], ["commandes", "🧾", "Commandes"], ["produits", "🍗", "Produits"], ["clients", "👥", "Clients"], ["plus", "⚙️", "Plus"]];
+function cadre() {
+  document.body.style.paddingBottom = "84px";
+  $("#app").innerHTML = `<header class="haut"><h1>Cathie Poulet<small>Gestion · Yopougon Banco 2</small></h1>
+    <button class="ib" data-act="actualiser" aria-label="Actualiser">↻</button>
+    <button class="ib" data-act="notifs" aria-label="Notifications">🔔<span class="pt" id="ptn" hidden>0</span></button></header>
+    <main id="vue"></main>
+    <nav class="nav" aria-label="Sections">${NAV.map(([k, i, l]) => `<button data-act="aller" data-v="${k}"><span aria-hidden="true">${i}</span><span>${l}</span>${k === "commandes" ? '<span class="pt" id="ptc" hidden>0</span>' : ""}</button>`).join("")}</nav>`;
+}
+function majBadges() {
+  const n = $("#ptn"), c = $("#ptc");
+  if (n) { n.textContent = nonLues(); n.hidden = !nonLues(); }
+  if (c) { c.textContent = aTraiter(); c.hidden = !aTraiter(); }
+  document.querySelectorAll(".nav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.v === vue) || b.removeAttribute("aria-current"));
+  document.querySelectorAll(".nav button").forEach(b => { if (b.dataset.v === vue) b.setAttribute("aria-current", "page"); });
+}
+function rendre() {
+  if (!$("#vue")) cadre();
+  const v = { tableau: vueTableau, commandes: vueCommandes, produits: vueProduits, clients: vueClients, plus: vuePlus }[vue];
+  $("#vue").innerHTML = v();
+  majBadges();
+}
+
+/* ============ Tableau de bord ============ */
+function vueTableau() {
+  const s = D.stats || { jour: {}, semaine: {}, mois: {}, top_produits_mois: [], file_attente: {} };
+  const faible = D.produits.filter(p => p.disponible && p.stock < seuil());
+  const k = (t, o) => `<div class="kpi"><span>${t}</span><b>${F(o.ca)}</b><small>${o.commandes || 0} commande(s)</small></div>`;
+  return `<section class="carte"><h2>Chiffre d'affaires</h2><div class="grille">${k("Aujourd'hui", s.jour || {})}${k("Cette semaine", s.semaine || {})}${k("Ce mois", s.mois || {})}</div>
+    <p class="mut" style="margin-top:8px">Calculé uniquement avec les commandes « Terminée ». La semaine va du lundi au dimanche.</p></section>
+    <section class="carte"><h2>À traiter</h2><div class="grille">
+      <button class="kpi" style="text-align:left;cursor:pointer" data-act="versFiltre" data-f="recue"><span>Commandes reçues</span><b>${s.file_attente?.recues ?? 0}</b><small>à confirmer ou refuser</small></button>
+      <button class="kpi" style="text-align:left;cursor:pointer" data-act="versFiltre" data-f="confirmee"><span>À retirer</span><b>${s.file_attente?.a_retirer ?? 0}</b><small>confirmées</small></button></div></section>
+    <section class="carte"><h2>Produits les plus vendus (ce mois)</h2>${(s.top_produits_mois || []).length ? (s.top_produits_mois).map(p => `<div class="ligne"><div><b>${esc(p.nom)}</b></div><b>${p.quantite}</b></div>`).join("") : '<p class="mut">Aucune vente terminée ce mois-ci.</p>'}</section>
+    <section class="carte"><h2>Stock faible (moins de ${seuil()})</h2>${faible.length ? faible.map(p => `<div class="ligne"><div><b>${esc(p.nom)}</b></div><span class="bd ${p.stock === 0 ? "zero" : "faible"}">${p.stock === 0 ? "Épuisé" : "Reste " + p.stock}</span></div>`).join("") : '<p class="mut">Tout va bien.</p>'}</section>`;
+}
+
+/* ============ Commandes ============ */
+const FILTRES = [["traiter", "À traiter"], ["recue", "Reçues"], ["confirmee", "Confirmées"], ["terminee", "Terminées"], ["refusee", "Refusées"], ["toutes", "Toutes"]];
+const filtrer = () => D.commandes.filter(c => filtre === "toutes" ? true : filtre === "traiter" ? ["Reçue", "Confirmée"].includes(c.statut) : SLUG[c.statut] === filtre);
+function vueCommandes() {
+  const l = filtrer();
+  return `<button class="btn" data-act="nouvelle">＋ Enregistrer une commande WhatsApp</button>
+    <div class="chips" role="group" aria-label="Filtrer">${FILTRES.map(([k, t]) => `<button class="chip" data-act="filtre" data-f="${k}" aria-pressed="${filtre === k}">${t}</button>`).join("")}</div>
+    <div>${l.length ? l.map(c => `<button class="cmd" data-act="cmd" data-id="${c.id}"><div class="tt"><span>${esc(c.numero)} · ${esc(c.client_nom)}</span><span>${F(c.total)}</span></div>
+      <div class="rang" style="margin-top:6px">${badgeSt(c.statut)}<span class="pay ${c.paiement_confirme ? "ok" : ""}">${c.paiement_confirme ? "Payé" : "Non payé"}</span><span class="mut">${esc(c.mode_paiement)}</span></div>
+      <div class="mut" style="margin-top:4px">${quand(c.cree_le)}${c.heure_retrait ? " · retrait " + esc(c.heure_retrait.slice(0, 5)) : ""}</div></button>`).join("") : '<p class="mut">Aucune commande ici.</p>'}</div>`;
+}
+function lienClient(c) {
+  const t = c.client_tel, num = t.length === 10 ? "225" + t : t;
+  const tel = (D.param.numeros_paiement || {})[c.mode_paiement];
+  let m;
+  if (c.statut === "Reçue") m = `Bonjour ${c.client_nom}, nous avons bien reçu votre commande ${c.numero} (${F(c.total)}). Nous vous confirmons très vite.`;
+  else if (c.statut === "Confirmée") m = `Bonjour ${c.client_nom}, votre commande ${c.numero} est confirmée : ${F(c.total)}. ` + (c.mode_paiement === "Espèces sur place" ? "Paiement en espèces au retrait." : `Paiement par ${c.mode_paiement}${tel ? " au " + tel : ""}.`) + " Retrait à Cathie Poulet, Yopougon Banco 2, en face de la pharmacie Phénix.";
+  else if (c.statut === "Terminée") m = `Merci ${c.client_nom} pour votre commande ${c.numero} !`;
+  else m = `Bonjour ${c.client_nom}, nous ne pouvons pas préparer votre commande ${c.numero}. Désolé.`;
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(m);
+}
+function ouvrirCommande(id) {
+  const c = D.commandes.find(x => x.id === id); if (!c) return;
+  const l = c.lignes_commande || [];
+  const act = [];
+  if (c.statut === "Reçue") act.push(`<button class="btn vert" data-act="statut" data-id="${c.id}" data-s="Confirmée">✔ Confirmer (déduit le stock)</button><button class="btn dan" data-act="statut" data-id="${c.id}" data-s="Refusée">✖ Refuser</button>`);
+  if (c.statut === "Confirmée") act.push(`<button class="btn" data-act="payer" data-id="${c.id}" ${c.paiement_confirme ? "disabled" : ""}>💰 ${c.paiement_confirme ? "Paiement confirmé" : "Confirmer le paiement reçu"}</button><button class="btn nr" data-act="statut" data-id="${c.id}" data-s="Terminée" ${c.paiement_confirme ? "" : "disabled"}>🏁 Terminer (client servi)</button>`);
+  if (["Confirmée", "Terminée"].includes(c.statut)) act.push(`<button class="btn sec" data-act="recu" data-id="${c.id}">🧾 Voir le reçu</button>`);
+  ouvrir(c.numero, `<div class="rang">${badgeSt(c.statut)}<span class="pay ${c.paiement_confirme ? "ok" : ""}">${c.paiement_confirme ? "Payé" : "Non payé"}</span></div>
+    <p style="margin-top:8px"><b>${esc(c.client_nom)}</b> · ${esc(c.client_tel)}<br><span class="mut">${quand(c.cree_le)} · ${esc(c.mode_paiement)}${c.heure_retrait ? " · retrait vers " + esc(c.heure_retrait.slice(0, 5)) : ""}</span></p>
+    ${c.note ? `<p class="mut">Note : ${esc(c.note)}</p>` : ""}
+    <table class="t" style="margin-top:8px"><thead><tr><th>Produit</th><th class="n">Qté</th><th class="n">Prix</th><th class="n">Total</th></tr></thead><tbody>
+    ${l.map(x => `<tr><td>${esc(x.nom)}</td><td class="n">${x.quantite}</td><td class="n">${F(x.prix_unitaire)}</td><td class="n">${F(x.prix_unitaire * x.quantite)}</td></tr>`).join("")}
+    <tr><td colspan="3"><b>Total</b></td><td class="n"><b>${F(c.total)}</b></td></tr></tbody></table>
+    ${c.statut === "Reçue" ? '<p class="mut" style="margin-top:8px">Le stock baisse seulement quand tu confirmes la commande.</p>' : ""}
+    ${c.statut === "Confirmée" && !c.paiement_confirme && c.mode_paiement !== "Espèces sur place" ? '<p class="mut" style="margin-top:8px">Vérifie la réception du paiement sur ton téléphone avant de le confirmer ici.</p>' : ""}
+    <div class="rang bas" style="flex-direction:column;align-items:stretch">${act.join("")}<a class="btn sec" href="${esc(lienClient(c))}" target="_blank" rel="noopener">💬 Écrire au client sur WhatsApp</a></div>`);
+}
+async function changerStatut(id, s) {
+  const c = D.commandes.find(x => x.id === id);
+  const txt = s === "Confirmée" ? `Confirmer ${c.numero} ? Le stock sera déduit.` : s === "Refusée" ? `Refuser ${c.numero} ? Aucun stock ne sera déduit.` : `Marquer ${c.numero} comme terminée ?`;
+  if (!await demander(txt)) return ouvrirCommande(id);
+  try { await rpc("changer_statut", { p_commande: id, p_nouveau: s }); toast(c.numero + " : " + s); }
+  catch (e) { toast(e.message, true); }
+  await charger(true); rendre(); ouvrirCommande(id);
+}
+async function confirmerPaiement(id) {
+  const c = D.commandes.find(x => x.id === id);
+  if (!await demander(`Tu as bien reçu ${F(c.total)} (${c.mode_paiement}) pour ${c.numero} ?`, "Oui, reçu")) return ouvrirCommande(id);
+  try { await rpc("confirmer_paiement", { p_commande: id }); toast("Paiement confirmé"); } catch (e) { toast(e.message, true); }
+  await charger(true); rendre(); ouvrirCommande(id);
+}
+function ouvrirRecu(id) {
+  const c = D.commandes.find(x => x.id === id), l = c.lignes_commande || [];
+  ouvrir("Reçu", `<div class="recu"><h3>🍗 Cathie Poulet</h3><p class="c">Yopougon Banco 2<br>en face de la pharmacie Phénix, Abidjan</p><hr>
+    <p><b>Reçu n° ${esc(c.numero)}</b><br>Date : ${quand(c.cree_le)}<br>Client : ${esc(c.client_nom)}</p><hr>
+    ${l.map(x => `<p>${x.quantite} × ${esc(x.nom)}<br>&nbsp;&nbsp;&nbsp;${F(x.prix_unitaire)} → <b>${F(x.prix_unitaire * x.quantite)}</b></p>`).join("")}<hr>
+    <p class="tot"><span>TOTAL</span><span>${F(c.total)}</span></p>
+    <p>Paiement : ${esc(c.mode_paiement)}<br>${c.paiement_confirme ? "Paiement confirmé le " + quand(c.paiement_confirme_le) : "À payer"}</p>
+    <p>Commande : ${esc(c.statut)}</p><hr><p class="c">Retrait en boutique uniquement.<br>Merci et à bientôt !</p></div>
+    <div class="rang bas"><button class="btn sec" data-act="cmd" data-id="${c.id}">← Retour à la commande</button></div>`);
+}
+
+/* ---- Enregistrer une commande reçue sur WhatsApp ---- */
+let NC = { lignes: {} };
+function ouvrirNouvelle() {
+  NC = { lignes: {} };
+  const dispo = D.produits.filter(p => p.disponible);
+  ouvrir("Nouvelle commande", `<form id="fnc" novalidate>
+    <label class="ch" for="nnom">Nom du client</label><input id="nnom" type="text" maxlength="40" autocomplete="off">
+    <label class="ch" for="ntel">Téléphone</label><input id="ntel" type="tel" inputmode="tel" autocomplete="off" placeholder="07 00 00 00 00">
+    <label class="ch" for="nmode">Moyen de paiement</label><select id="nmode">${MODES.map(m => `<option>${esc(m)}</option>`).join("")}</select>
+    <label class="ch" for="nheure">Heure de retrait (facultatif)</label><input id="nheure" type="time">
+    <label class="ch" for="nnote">Note (facultatif)</label><input id="nnote" type="text" maxlength="120">
+    <h3 style="margin-top:14px">Produits</h3><div id="ncl">${dispo.map(p => `<div class="ligne" data-p="${p.id}"><div><b>${esc(p.nom)}</b><br><span class="mut">${F(p.prix)} · stock ${p.stock}</span></div><div class="q"><button type="button" data-act="nc" data-d="-1" data-id="${p.id}" aria-label="Retirer">−</button><b id="q_${p.id}">0</b><button type="button" data-act="nc" data-d="1" data-id="${p.id}" aria-label="Ajouter">+</button></div></div>`).join("") || '<p class="mut">Aucun produit disponible.</p>'}</div>
+    <p class="tot" style="display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-top:10px"><span>Total</span><span id="nct">0 F</span></p>
+    <p class="err-l" id="ncerr" role="alert"></p>
+    <div class="rang bas"><button class="btn" type="submit" data-act="creer">Enregistrer</button></div></form>`);
+}
+function majNC() {
+  let t = 0;
+  D.produits.forEach(p => { const q = NC.lignes[p.id] || 0; const e = $("#q_" + p.id); if (e) e.textContent = q; t += q * p.prix; });
+  $("#nct").textContent = F(t);
+}
+async function creerCommande() {
+  const lignes = Object.entries(NC.lignes).filter(([, q]) => q > 0).map(([produit_id, quantite]) => ({ produit_id, quantite }));
+  const nom = $("#nnom").value.trim(), tel = $("#ntel").value.trim();
+  const err = m => { $("#ncerr").textContent = m; };
+  if (!nom) return err("Écris le nom du client.");
+  if (tel.replace(/\D/g, "").length < 8) return err("Écris le numéro de téléphone.");
+  if (!lignes.length) return err("Ajoute au moins un produit.");
+  try {
+    const r = await rpc("creer_commande_manuelle", { p_nom: nom, p_tel: tel, p_mode: $("#nmode").value, p_heure: $("#nheure").value || null, p_note: $("#nnote").value || null, p_lignes: lignes });
+    toast(r.numero + " enregistrée"); await charger(true); filtre = "traiter"; vue = "commandes"; rendre(); ouvrirCommande(r.id);
+  } catch (e) { err(e.message); }
+}
+
+/* ============ Produits et stock ============ */
+function vueProduits() {
+  const s = seuil();
+  return `<button class="btn" data-act="produit" data-id="">＋ Ajouter un produit</button>
+    <section class="carte">${D.produits.length ? D.produits.map(p => `<div class="ligne" data-id="${p.id}">
+      <div class="photo">${p.photo ? `<img src="${esc(urlPhoto(p.photo))}" alt="" loading="lazy">` : "🍗"}</div>
+      <div><b>${esc(p.nom)}</b><br>${F(p.prix)}<br>
+      ${p.est_star ? '<span class="bd star">STAR</span>' : ""}${!p.disponible ? '<span class="bd off">Masqué</span>' : ""}${p.stock === 0 ? '<span class="bd zero">Épuisé</span>' : p.stock < s ? '<span class="bd faible">Stock faible</span>' : ""}
+      <div class="rang" style="margin-top:6px"><div class="stock"><button data-act="stock1" data-id="${p.id}" data-m="retirer" aria-label="Retirer 1 au stock">−</button><b>${p.stock}</b><button data-act="stock1" data-id="${p.id}" data-m="ajouter" aria-label="Ajouter 1 au stock">+</button></div>
+      <button class="btn sec p" data-act="produit" data-id="${p.id}">Modifier</button></div></div></div>`).join("") : '<p class="mut">Aucun produit.</p>'}</section>`;
+}
+async function stock1(id, m) {
+  try { await rpc("ajuster_stock", { p_produit: id, p_mode: m, p_quantite: 1 }); } catch (e) { toast(e.message, true); }
+  await charger(true); rendre();
+}
+let PH = { fichier: null, retirer: false };
+function ouvrirProduit(id) {
+  const p = id ? D.produits.find(x => x.id === id) : null;
+  PH = { fichier: null, retirer: false };
+  ouvrir(p ? "Modifier le produit" : "Nouveau produit", `<form id="fp" novalidate data-id="${p?.id || ""}">
+    <div class="rang"><div class="photo" id="aper">${p?.photo ? `<img src="${esc(urlPhoto(p.photo))}" alt="">` : "🍗"}</div>
+    <div><label class="btn sec p" for="pfich" style="margin:0">📷 Choisir une photo</label><input id="pfich" type="file" accept="image/*" class="sr">
+    ${p?.photo ? '<button type="button" class="btn dan p" data-act="photoOut" style="margin-left:6px">Retirer</button>' : ""}</div></div>
+    <label class="ch" for="pnom">Nom</label><input id="pnom" type="text" maxlength="60" value="${esc(p?.nom || "")}">
+    <label class="ch" for="pprix">Prix (F)</label><input id="pprix" type="number" inputmode="numeric" min="0" step="50" value="${p ? p.prix : ""}">
+    <label class="ch" style="display:flex;gap:10px;align-items:center"><input id="pdispo" type="checkbox" style="width:24px;height:24px" ${!p || p.disponible ? "checked" : ""}> Visible pour les clients</label>
+    <label class="ch" style="display:flex;gap:10px;align-items:center"><input id="pstar" type="checkbox" style="width:24px;height:24px" ${p?.est_star ? "checked" : ""}> Produit star (mis en avant)</label>
+    ${p ? "" : '<label class="ch" for="pstock">Stock de départ</label><input id="pstock" type="number" inputmode="numeric" min="0" value="0">'}
+    <p class="err-l" id="perr" role="alert"></p>
+    <div class="rang bas"><button class="btn" type="submit" data-act="sauverProduit">Enregistrer</button>${p ? `<button class="btn dan" type="button" data-act="supprimerProduit" data-id="${p.id}">Supprimer</button>` : ""}</div></form>
+    ${p ? `<hr class="sep"><h3>Stock : ${p.stock}</h3><div class="rang" style="margin-top:8px"><select id="smode" style="flex:1;min-width:130px"><option value="ajouter">Ajouter</option><option value="retirer">Retirer</option><option value="definir">Définir à</option></select><input id="sqte" type="number" inputmode="numeric" min="0" value="1" style="flex:1;min-width:90px"><button class="btn vert" data-act="stockOk" data-id="${p.id}">Appliquer</button></div><p class="err-l" id="serr" role="alert"></p>` : ""}`);
+}
+function redimensionner(fichier) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(fichier);
+    img.onload = () => {
+      const k = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error("Photo illisible.")), "image/jpeg", 0.8);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("Photo illisible.")); };
+    img.src = u;
+  });
+}
+async function sauverProduit() {
+  const f = $("#fp"), id = f.dataset.id, err = m => { $("#perr").textContent = m; };
+  const nom = $("#pnom").value.trim(), prixTexte = $("#pprix").value.trim(), prix = Number(prixTexte);
+  if (!nom) return err("Écris le nom du produit.");
+  if (!prixTexte || !Number.isInteger(prix) || prix < 0 || prix > 500000) return err("Le prix doit être un nombre entier de francs.");
+  const ancien = id ? D.produits.find(x => x.id === id) : null;
+  const champs = { nom, prix, disponible: $("#pdispo").checked, est_star: $("#pstar").checked };
+  try {
+    if (champs.est_star) await ecrire("produits", "est_star=eq.true" + (id ? "&id=neq." + id : ""), { est_star: false });
+    if (PH.fichier) {
+      const blob = await redimensionner(PH.fichier), nomF = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "" + Math.random().toString(16).slice(2)) + ".jpg";
+      await api("/storage/v1/object/produits/" + nomF, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg", "x-upsert": "true" } });
+      champs.photo = nomF;
+    } else if (PH.retirer) champs.photo = null;
+    let pid = id;
+    if (id) await ecrire("produits", "id=eq." + id, champs);
+    else {
+      const stock = Number($("#pstock").value || 0);
+      if (!Number.isInteger(stock) || stock < 0) return err("Le stock doit être un nombre entier.");
+      champs.ordre = Math.max(0, ...D.produits.map(p => p.ordre)) + 1;
+      const r = await ecrire("produits", "", champs, "POST"); pid = r[0].id;
+      if (stock > 0) await rpc("ajuster_stock", { p_produit: pid, p_mode: "definir", p_quantite: stock });
+    }
+    if ((champs.photo !== undefined) && ancien?.photo) api("/storage/v1/object/produits/" + ancien.photo, { method: "DELETE" }).catch(() => {});
+    toast("Produit enregistré"); fermer(); await charger(true); rendre();
+  } catch (e) { err(e.message); }
+}
+async function appliquerStock(id) {
+  const q = Number($("#sqte").value), m = $("#smode").value;
+  if (!Number.isInteger(q) || q < 0) return $("#serr").textContent = "Écris un nombre entier.";
+  try { const n = await rpc("ajuster_stock", { p_produit: id, p_mode: m, p_quantite: q }); toast("Stock : " + n); await charger(true); rendre(); ouvrirProduit(id); }
+  catch (e) { $("#serr").textContent = e.message; }
+}
+async function supprimerProduit(id) {
+  const p = D.produits.find(x => x.id === id);
+  if (!await demander(`Supprimer « ${p.nom} » ? Les anciennes commandes gardent son nom.`, "Supprimer")) return ouvrirProduit(id);
+  try { await ecrire("produits", "id=eq." + id, undefined, "DELETE"); if (p.photo) api("/storage/v1/object/produits/" + p.photo, { method: "DELETE" }).catch(() => {}); toast("Produit supprimé"); }
+  catch (e) { toast(e.message, true); }
+  await charger(true); rendre();
+}
+
+/* ============ Clients ============ */
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function statsClient(c) {
+  const cs = D.commandes.filter(x => x.client_id === c.id), t = cs.filter(x => x.statut === "Terminée");
+  return { cs, n: t.length, somme: t.reduce((s, x) => s + x.total, 0), dernier: t[0]?.termine_le || null };
+}
+function listeClients() {
+  const q = norm(cherche.trim()), qd = cherche.replace(/\D/g, "");
+  const l = D.clients.filter(c => !q || norm(c.nom).includes(q) || (qd && c.telephone.includes(qd)));
+  return l.length ? l.map(c => { const s = statsClient(c); return `<button class="cmd" data-act="client" data-id="${c.id}"><div class="tt"><span>${esc(c.nom)}</span><span>${F(s.somme)}</span></div><div class="mut">${esc(c.telephone)} · ${s.n} achat(s) terminé(s)${s.dernier ? " · dernier : " + quand(s.dernier).slice(0, 10) : ""}</div></button>`; }).join("") : '<p class="mut">Aucun client trouvé.</p>';
+}
+function vueClients() {
+  return `<label class="sr" for="rech">Chercher un client</label><input id="rech" type="text" placeholder="Chercher par nom ou téléphone" value="${esc(cherche)}" autocomplete="off"><div id="lcl">${listeClients()}</div>`;
+}
+function ouvrirClient(id) {
+  const c = D.clients.find(x => x.id === id), s = statsClient(c);
+  ouvrir(c.nom, `<p>${esc(c.telephone)}</p><p class="mut">Client depuis le ${quand(c.cree_le).slice(0, 10)}</p>
+    <div class="grille" style="margin-top:10px"><div class="kpi"><span>Achats terminés</span><b>${s.n}</b></div><div class="kpi"><span>Total des achats</span><b>${F(s.somme)}</b></div></div>
+    <h3 style="margin-top:14px">Historique</h3>${s.cs.length ? s.cs.map(x => `<button class="cmd" data-act="cmd" data-id="${x.id}"><div class="tt"><span>${esc(x.numero)}</span><span>${F(x.total)}</span></div><div class="rang" style="margin-top:4px">${badgeSt(x.statut)}<span class="mut">${quand(x.cree_le)}</span></div></button>`).join("") : '<p class="mut">Aucune commande.</p>'}
+    <div class="rang bas"><a class="btn sec" href="https://wa.me/${c.telephone.length === 10 ? "225" + c.telephone : c.telephone}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`);
+}
+
+/* ============ Plus : horaires, réglages, sauvegarde, compte ============ */
+function vuePlus() {
+  const h = Object.fromEntries(D.horaires.map(x => [x.jour, x]));
+  const num = D.param.numeros_paiement || {}, wa = D.param.whatsapp || "";
+  return `<section class="carte"><h2>Horaires d'ouverture</h2><form id="fh" novalidate>${JOURS.map((j, i) => { const d = h[i + 1] || {}; return `<div class="jour"><b>${j}</b><span></span><span></span>
+      <label class="o"><input type="checkbox" id="ho${i + 1}" ${d.ouvert ? "checked" : ""}> Ouvert</label>
+      <label class="sr" for="ha${i + 1}">Ouverture ${j}</label><input type="time" id="ha${i + 1}" value="${esc((d.ouverture || "08:00").slice(0, 5))}" style="grid-column:1/3">
+      <label class="sr" for="hf${i + 1}">Fermeture ${j}</label><input type="time" id="hf${i + 1}" value="${esc((d.fermeture || "20:00").slice(0, 5))}"></div>`; }).join("")}
+    <p class="err-l" id="herr" role="alert"></p><div class="rang bas"><button class="btn" type="submit" data-act="sauverHoraires">Enregistrer les horaires</button></div></form></section>
+    <section class="carte"><h2>Fermetures exceptionnelles</h2>${D.fermetures.map(f => `<div class="ligne"><div><b>${esc(jourFr(f.jour))}</b><br><span class="mut">${esc(f.motif || "")}</span></div><button class="btn dan p" data-act="delFerm" data-j="${esc(f.jour)}">Supprimer</button></div>`).join("") || '<p class="mut">Aucune.</p>'}
+      <form id="ff" novalidate><label class="ch" for="fj">Date</label><input id="fj" type="date"><label class="ch" for="fm">Motif (facultatif)</label><input id="fm" type="text" maxlength="60">
+      <p class="err-l" id="ferr" role="alert"></p><div class="rang bas"><button class="btn sec" type="submit" data-act="addFerm">Ajouter la fermeture</button></div></form></section>
+    <section class="carte"><h2>Numéros et réglages</h2><form id="fr" novalidate>
+      <label class="ch" for="rwa">Numéro WhatsApp de la boutique (avec 225)</label><input id="rwa" type="tel" inputmode="tel" value="${esc(wa)}" placeholder="2250700000000">
+      ${["Wave", "Orange Money", "MTN MoMo", "Moov Money"].map((m, i) => `<label class="ch" for="rn${i}">Numéro ${m}</label><input id="rn${i}" type="tel" inputmode="tel" value="${esc(num[m] || "")}">`).join("")}
+      <label class="ch" for="rse">Alerte stock faible : en dessous de</label><input id="rse" type="number" inputmode="numeric" min="0" value="${seuil()}">
+      <p class="err-l" id="rerr" role="alert"></p><div class="rang bas"><button class="btn" type="submit" data-act="sauverReglages">Enregistrer</button></div></form></section>
+    <section class="carte"><h2>Sauvegarde</h2><p class="mut">Télécharge toutes tes données (produits, stock, commandes, clients) dans un fichier. Fais-le une fois par semaine et garde le fichier en lieu sûr.</p><div class="rang bas"><button class="btn nr" data-act="exporter">⬇ Exporter mes données</button></div></section>
+    <section class="carte"><h2>Mon compte</h2><p class="mut">${esc(session?.email || "")}</p><div class="rang bas"><button class="btn sec" data-act="chMdp">Changer le mot de passe</button><button class="btn dan" data-act="deconnexion">Se déconnecter</button></div></section>`;
+}
+async function sauverHoraires() {
+  const rows = [], err = m => { $("#herr").textContent = m; };
+  for (let i = 1; i <= 7; i++) {
+    const o = $("#ho" + i).checked, a = $("#ha" + i).value, f = $("#hf" + i).value;
+    if (o && (!a || !f || f <= a)) return err(`${JOURS[i - 1]} : l'heure de fermeture doit être après l'ouverture.`);
+    rows.push({ jour: i, ouvert: o, ouverture: o ? a : null, fermeture: o ? f : null });
+  }
+  try { await fusion("horaires", rows); toast("Horaires enregistrés"); await charger(true); } catch (e) { err(e.message); }
+}
+async function ajouterFermeture() {
+  const j = $("#fj").value; if (!j) return $("#ferr").textContent = "Choisis une date.";
+  try { await fusion("fermetures", [{ jour: j, motif: $("#fm").value.trim() || null }]); toast("Fermeture ajoutée"); await charger(true); rendre(); } catch (e) { $("#ferr").textContent = e.message; }
+}
+async function sauverReglages() {
+  const err = m => { $("#rerr").textContent = m; }, wa = $("#rwa").value.replace(/\D/g, ""), s = Number($("#rse").value);
+  if (wa && (wa.length < 8 || wa.length > 15)) return err("Numéro WhatsApp invalide.");
+  if (!Number.isInteger(s) || s < 0 || s > 1000) return err("Le seuil doit être un nombre entier.");
+  const nums = {}; ["Wave", "Orange Money", "MTN MoMo", "Moov Money"].forEach((m, i) => nums[m] = $("#rn" + i).value.trim());
+  try { await fusion("parametres", [{ cle: "whatsapp", valeur: wa }, { cle: "numeros_paiement", valeur: nums }, { cle: "seuil_stock_bas", valeur: s }]); toast("Réglages enregistrés"); await charger(true); rendre(); }
+  catch (e) { err(e.message); }
+}
+async function exporter() {
+  try {
+    const d = await rpc("exporter_donnees"), b = new Blob([JSON.stringify(d, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "cathie-poulet-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Sauvegarde téléchargée");
+  } catch (e) { toast(e.message, true); }
+}
+function ouvrirMdp() {
+  ouvrir("Changer le mot de passe", `<form id="fmdp" novalidate><label class="ch" for="m1">Nouveau mot de passe (8 caractères minimum)</label><input id="m1" type="password" autocomplete="new-password">
+    <label class="ch" for="m2">Répète-le</label><input id="m2" type="password" autocomplete="new-password"><p class="err-l" id="merr" role="alert"></p>
+    <div class="rang bas"><button class="btn" type="submit" data-act="okMdp">Enregistrer</button></div></form>`);
+}
+async function changerMdp() {
+  const a = $("#m1").value, b = $("#m2").value, err = m => { $("#merr").textContent = m; };
+  if (a.length < 8) return err("8 caractères minimum."); if (a !== b) return err("Les deux mots de passe sont différents.");
+  try { await api("/auth/v1/user", { method: "PUT", body: { password: a } }); fermer(); toast("Mot de passe changé"); } catch (e) { err(e.message); }
+}
+
+/* ============ Notifications ============ */
+function ouvrirNotifs() {
+  ouvrir("Notifications", D.notifs.length ? `<div>${D.notifs.map(n => `<div class="notif ${n.lue ? "" : "nl"}">${esc(n.message)}<br><span class="mut">${quand(n.cree_le)}</span></div>`).join("")}</div>
+    <div class="rang bas"><button class="btn sec" data-act="toutLu">Tout marquer comme lu</button></div>` : '<p class="mut">Rien pour le moment.</p>');
+}
+async function toutLu() {
+  try { await ecrire("notifications", "lue=eq.false", { lue: true }); await charger(true); majBadges(); ouvrirNotifs(); } catch (e) { toast(e.message, true); }
+}
+
+/* ============ Actions (clics) ============ */
+const ACT = {
+  fermer, aller: el => { vue = el.dataset.v; rendre(); scrollTo(0, 0); },
+  actualiser: async () => { await charger(); rendre(); toast("À jour"); },
+  notifs: ouvrirNotifs, toutLu, filtre: el => { filtre = el.dataset.f; rendre(); },
+  versFiltre: el => { filtre = el.dataset.f; vue = "commandes"; rendre(); scrollTo(0, 0); },
+  cmd: el => ouvrirCommande(el.dataset.id), statut: el => changerStatut(el.dataset.id, el.dataset.s), payer: el => confirmerPaiement(el.dataset.id),
+  recu: el => ouvrirRecu(el.dataset.id), nouvelle: ouvrirNouvelle,
+  nc: el => { const id = el.dataset.id, p = D.produits.find(x => x.id === id), q = Math.max(0, Math.min(99, (NC.lignes[id] || 0) + Number(el.dataset.d))); if (q > p.stock) { $("#ncerr").textContent = `Stock insuffisant pour ${p.nom} (il en reste ${p.stock}).`; return; } $("#ncerr").textContent = ""; NC.lignes[id] = q; majNC(); },
+  creer: creerCommande, produit: el => ouvrirProduit(el.dataset.id), stock1: el => stock1(el.dataset.id, el.dataset.m),
+  photoOut: () => { PH.retirer = true; PH.fichier = null; $("#aper").textContent = "🍗"; },
+  sauverProduit, stockOk: el => appliquerStock(el.dataset.id), supprimerProduit: el => supprimerProduit(el.dataset.id),
+  client: el => ouvrirClient(el.dataset.id),
+  sauverHoraires, addFerm: ajouterFermeture, sauverReglages, exporter, chMdp: ouvrirMdp, okMdp: changerMdp,
+  delFerm: async el => { try { await ecrire("fermetures", "jour=eq." + el.dataset.j, undefined, "DELETE"); await charger(true); rendre(); } catch (e) { toast(e.message, true); } },
+  deconnexion: async () => { try { await api("/auth/v1/logout", { method: "POST" }); } catch {} garder(null); pret = false; fermer(); ecranConnexion(); },
+  connexion: seConnecter, oublie: motDePasseOublie, nouveauMdp: enregistrerNouveauMdp
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const f = ACT[el.dataset.act]; if (!f) return;
+  if (el.getAttribute("type") === "submit") return;   // les formulaires passent par « submit »
+  f(el);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const b = e.target.querySelector("[data-act][type=submit]");
+  if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b);
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "rech") { cherche = e.target.value; $("#lcl").innerHTML = listeClients(); }
+  if (e.target.id === "pfich" && e.target.files[0]) {
+    PH.fichier = e.target.files[0]; PH.retirer = false;
+    const u = URL.createObjectURL(PH.fichier); $("#aper").innerHTML = `<img src="${u}" alt="">`;
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ouverte()) fermer(); });
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") fermer(); });
+
+/* ============ Démarrage ============ */
+async function seConnecter() {
+  const em = $("#em").value.trim(), mp = $("#mp").value;
+  if (!em || !mp) return erreurConnexion("Écris ton e-mail et ton mot de passe.");
+  erreurConnexion("Connexion…");
+  try { garder(await requete("/auth/v1/token?grant_type=password", { method: "POST", body: { email: em, password: mp } })); await entrer(); }
+  catch (e) { erreurConnexion(e.status === 400 ? "E-mail ou mot de passe incorrect." : e.message); }
+}
+async function motDePasseOublie() {
+  const em = $("#em").value.trim(); if (!em) return erreurConnexion("Écris d'abord ton e-mail ci-dessus.");
+  try { await requete("/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", body: { email: em } }); erreurConnexion("Si cette adresse existe, un e-mail vient d'être envoyé. Ouvre le lien reçu."); }
+  catch (e) { erreurConnexion(e.message); }
+}
+async function enregistrerNouveauMdp() {
+  const a = $("#mp1").value, b = $("#mp2").value;
+  if (a.length < 8) return erreurConnexion("8 caractères minimum."); if (a !== b) return erreurConnexion("Les deux mots de passe sont différents.");
+  try { await api("/auth/v1/user", { method: "PUT", body: { password: a } }); history.replaceState(null, "", location.pathname); await entrer(); }
+  catch (e) { erreurConnexion(e.message); }
+}
+async function entrer() {
+  let admin = false;
+  try { admin = await rpc("est_admin"); } catch (e) { if (e.status === 401) { garder(null); return ecranConnexion("Session expirée. Reconnecte-toi."); } return ecranConnexion(e.message); }
+  if (!admin) {
+    document.body.style.paddingBottom = "0";
+    $("#app").innerHTML = `<div class="conn"><div class="carte"><h1>Accès refusé</h1><p>Ce compte n'est pas administrateur de la boutique.</p><div class="rang bas"><button class="btn dan" data-act="deconnexion">Se déconnecter</button></div></div></div>`;
+    return;
+  }
+  pret = true; cadre(); await charger(); rendre();
+}
+setInterval(async () => {                      // rafraîchit toutes les 30 secondes
+  if (!pret || document.hidden || ouverte()) return;
+  if (await charger(true)) { majBadges(); if (["tableau", "commandes", "produits"].includes(vue)) { const y = scrollY; rendre(); scrollTo(0, y); } }
+}, 30000);
+(async function init() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("access_token") && h.get("type") === "recovery") {        // retour du lien « mot de passe oublié »
+    try {
+      const user = await requete("/auth/v1/user", { token: h.get("access_token") });
+      garder({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_in: Number(h.get("expires_in")), user });
+      return ecranConnexion("", "nouveau");
+    } catch (e) { return ecranConnexion("Lien expiré. Refais « Mot de passe oublié ». "); }
+  }
+  if (session) return entrer();
+  ecranConnexion();
+})();
+</script>
+</body>
+</html>
