@@ -223,6 +223,18 @@ body>footer{color:#4a3a20;font-weight:600}
 .pic{overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .star-photo{display:block;width:100%;max-height:200px;object-fit:cover;border:3px solid var(--noir);border-radius:14px;margin-top:10px}
 .qte button:disabled{opacity:.4;cursor:not-allowed}
+.gestion{margin:10px 0 0;font-size:13px}.gestion a{color:#6b5a3a;font-weight:700}
+/* Petits écrans : le nom et le prix ne se coupent plus */
+.ligne{gap:10px;padding:10px}
+.ligne .info{flex:1;min-width:0}
+.ligne h3{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.ligne .info data{white-space:nowrap}
+.pic{width:50px;height:50px;font-size:26px}
+.qte{gap:6px}
+.qte button{width:42px;height:42px;font-size:22px}
+.qte b{min-width:20px;font-size:19px}
+.gros data{white-space:nowrap;font-size:clamp(38px,13vw,60px);padding:0 14px}
+.recap .ligne,#recap .ligne{gap:8px}
 </style>
 </head>
 <body>
@@ -282,7 +294,7 @@ body>footer{color:#4a3a20;font-weight:600}
     <p class="alerte" role="note">Retrait sur place à Banco 2 — PAS DE LIVRAISON</p>
   </section>
 </main>
-<footer><p class="hors" id="hors" hidden>⚠️ Connexion faible : les prix et le stock affichés peuvent ne pas être à jour. La boutique confirmera ta commande.</p><p class="horaires" id="horaires" hidden></p><address>Cathie Poulet — Yopougon Banco 2, en face de la pharmacie Phénix, Abidjan</address></footer>
+<footer><p class="hors" id="hors" hidden>⚠️ Connexion faible : les prix et le stock affichés peuvent ne pas être à jour. La boutique confirmera ta commande.</p><p class="horaires" id="horaires" hidden></p><p class="gestion" id="gestion" hidden><a href="admin.html">⚙️ Gestion</a></p><address>Cathie Poulet — Yopougon Banco 2, en face de la pharmacie Phénix, Abidjan</address></footer>
 <nav class="onglets" aria-label="Sections">
   <button type="button" data-aller="accueil" data-onglet="accueil"><span aria-hidden="true">🏠</span><span>Accueil</span></button>
   <button type="button" data-aller="menu" data-onglet="menu"><span aria-hidden="true">📋</span><span>Menu</span></button>
@@ -480,6 +492,19 @@ $("payer").onclick = () => {
 // Entrée dans un champ = même action que « Payer ».
 $("commande").addEventListener("submit", e => { e.preventDefault(); $("payer").click(); });
 document.querySelectorAll("a[data-wa]").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+
+/* Accès caché à l'espace de gestion : 5 appuis rapides sur le titre « Cathie Poulet ».
+   Le lien « Gestion » du pied de page ne s'affiche que sur un téléphone où tu t'es déjà connecté à l'admin. */
+(function () {
+  let n = 0, t;
+  const h = document.querySelector("header h1");
+  h.style.touchAction = "manipulation";
+  h.addEventListener("click", () => {
+    n++; clearTimeout(t); t = setTimeout(() => n = 0, 2500);
+    if (n >= 5) { n = 0; location.href = "admin.html"; }
+  });
+  try { if (localStorage.getItem("cp_session")) $("gestion").hidden = false; } catch {}
+})();
 
 (async function demarrer() {
   await charger(); lirePanier(); afficher(); ouverture(); ecran();
