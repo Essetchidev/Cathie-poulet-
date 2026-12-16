@@ -198,6 +198,7 @@ function ouvrir(titre, html) {
   m.innerHTML = `<div class="feuille" role="dialog" aria-modal="true" aria-label="${esc(titre)}"><button class="xb" data-act="fermer" aria-label="Fermer">✕</button><h2>${esc(titre)}</h2>${html}</div>`;
   m.hidden = false;
   document.body.style.overflow = "hidden";
+  armer();
 }
 function fermer() { $("#modal").hidden = true; $("#modal").innerHTML = ""; document.body.style.overflow = ""; }
 const ouverte = () => !$("#modal").hidden;
@@ -230,13 +231,29 @@ function erreurConnexion(m) { const e = $("#errc"); if (e) e.textContent = m; }
 const NAV = [["tableau", "📊", "Tableau"], ["commandes", "🧾", "Commandes"], ["produits", "🍗", "Produits"], ["clients", "👥", "Clients"], ["plus", "⚙️", "Plus"]];
 function cadre() {
   document.body.style.paddingBottom = "84px";
-  $("#app").innerHTML = `<header class="haut"><h1>Cathie Poulet<small>Gestion · Yopougon Banco 2</small></h1>
+  $("#app").innerHTML = `<header class="haut"><button class="ib" id="btnretour" data-act="retour" aria-label="Retour" hidden>←</button><h1>Cathie Poulet<small>Gestion · Yopougon Banco 2</small></h1>
     <button class="ib" data-act="actualiser" aria-label="Actualiser">↻</button>
     <button class="ib" data-act="notifs" aria-label="Notifications">🔔<span class="pt" id="ptn" hidden>0</span></button></header>
     <main id="vue"></main>
     <nav class="nav" aria-label="Sections">${NAV.map(([k, i, l]) => `<button data-act="aller" data-v="${k}"><span aria-hidden="true">${i}</span><span>${l}</span>${k === "commandes" ? '<span class="pt" id="ptc" hidden>0</span>' : ""}</button>`).join("")}</nav>`;
 }
+/* ---- Retour : flèche ← de l'en-tête et bouton « retour » du téléphone ---- */
+const pile = [];           // écrans précédents
+let garde = false;         // une entrée d'historique « garde » existe-t-elle ?
+function majRetour() { const b = $("#btnretour"); if (b) b.hidden = !pile.length; }
+function armer() { if ((ouverte() || pile.length) && !garde) { history.pushState({ g: 1 }, ""); garde = true; } }
+function allerVers(v) { if (v === vue) return; pile.push(vue); if (pile.length > 20) pile.shift(); vue = v; rendre(); armer(); scrollTo(0, 0); }
+function retour() { if (garde) history.back(); else if (ouverte()) fermer(); else if (pile.length) { vue = pile.pop(); rendre(); scrollTo(0, 0); } }
+addEventListener("popstate", () => {
+  const etait = garde; garde = false;
+  if (!etait) return;
+  if (ouverte()) fermer();
+  else if (pile.length) { vue = pile.pop(); rendre(); scrollTo(0, 0); }
+  else { history.back(); return; }       // rien à fermer : on quitte vraiment la page
+  armer();
+});
 function majBadges() {
+  majRetour();
   const n = $("#ptn"), c = $("#ptc");
   if (n) { n.textContent = nonLues(); n.hidden = !nonLues(); }
   if (c) { c.textContent = aTraiter(); c.hidden = !aTraiter(); }
@@ -357,7 +374,7 @@ async function creerCommande() {
   if (!lignes.length) return err("Ajoute au moins un produit.");
   try {
     const r = await rpc("creer_commande_manuelle", { p_nom: nom, p_tel: tel, p_mode: $("#nmode").value, p_heure: $("#nheure").value || null, p_note: $("#nnote").value || null, p_lignes: lignes });
-    toast(r.numero + " enregistrée"); await charger(true); filtre = "traiter"; vue = "commandes"; rendre(); ouvrirCommande(r.id);
+    toast(r.numero + " enregistrée"); await charger(true); filtre = "traiter"; if (vue === "commandes") rendre(); else allerVers("commandes"); ouvrirCommande(r.id);
   } catch (e) { err(e.message); }
 }
 
@@ -487,7 +504,7 @@ function vuePlus() {
       <label class="ch" for="rse">Alerte stock faible : en dessous de</label><input id="rse" type="number" inputmode="numeric" min="0" value="${seuil()}">
       <p class="err-l" id="rerr" role="alert"></p><div class="rang bas"><button class="btn" type="submit" data-act="sauverReglages">Enregistrer</button></div></form></section>
     <section class="carte"><h2>Sauvegarde</h2><p class="mut">Télécharge toutes tes données (produits, stock, commandes, clients) dans un fichier. Fais-le une fois par semaine et garde le fichier en lieu sûr.</p><div class="rang bas"><button class="btn nr" data-act="exporter">⬇ Exporter mes données</button></div></section>
-    <section class="carte"><h2>Mon compte</h2><p class="mut">${esc(session?.email || "")}</p><div class="rang bas"><button class="btn sec" data-act="chMdp">Changer le mot de passe</button><button class="btn dan" data-act="deconnexion">Se déconnecter</button></div></section>`;
+    <section class="carte"><h2>Mon compte</h2><p class="mut">${esc(session?.email || "")}</p><div class="rang bas"><a class="btn sec" href="index.html">🍗 Voir l\'application client</a><button class="btn sec" data-act="chMdp">Changer le mot de passe</button><button class="btn dan" data-act="deconnexion">Se déconnecter</button></div></section>`;
 }
 async function sauverHoraires() {
   const rows = [], err = m => { $("#herr").textContent = m; };
@@ -539,10 +556,10 @@ async function toutLu() {
 
 /* ============ Actions (clics) ============ */
 const ACT = {
-  fermer, aller: el => { vue = el.dataset.v; rendre(); scrollTo(0, 0); },
+  fermer, retour, aller: el => allerVers(el.dataset.v),
   actualiser: async () => { await charger(); rendre(); toast("À jour"); },
   notifs: ouvrirNotifs, toutLu, filtre: el => { filtre = el.dataset.f; rendre(); },
-  versFiltre: el => { filtre = el.dataset.f; vue = "commandes"; rendre(); scrollTo(0, 0); },
+  versFiltre: el => { filtre = el.dataset.f; if (vue === "commandes") { rendre(); scrollTo(0, 0); } else allerVers("commandes"); },
   cmd: el => ouvrirCommande(el.dataset.id), statut: el => changerStatut(el.dataset.id, el.dataset.s), payer: el => confirmerPaiement(el.dataset.id),
   recu: el => ouvrirRecu(el.dataset.id), nouvelle: ouvrirNouvelle,
   nc: el => { const id = el.dataset.id, p = D.produits.find(x => x.id === id), q = Math.max(0, Math.min(99, (NC.lignes[id] || 0) + Number(el.dataset.d))); if (q > p.stock) { $("#ncerr").textContent = `Stock insuffisant pour ${p.nom} (il en reste ${p.stock}).`; return; } $("#ncerr").textContent = ""; NC.lignes[id] = q; majNC(); },
@@ -552,7 +569,7 @@ const ACT = {
   client: el => ouvrirClient(el.dataset.id),
   sauverHoraires, addFerm: ajouterFermeture, sauverReglages, exporter, chMdp: ouvrirMdp, okMdp: changerMdp,
   delFerm: async el => { try { await ecrire("fermetures", "jour=eq." + el.dataset.j, undefined, "DELETE"); await charger(true); rendre(); } catch (e) { toast(e.message, true); } },
-  deconnexion: async () => { try { await api("/auth/v1/logout", { method: "POST" }); } catch {} garder(null); pret = false; fermer(); ecranConnexion(); },
+  deconnexion: async () => { try { await api("/auth/v1/logout", { method: "POST" }); } catch {} garder(null); pret = false; pile.length = 0; vue = "tableau"; fermer(); ecranConnexion(); },
   connexion: seConnecter, oublie: motDePasseOublie, nouveauMdp: enregistrerNouveauMdp
 };
 document.addEventListener("click", e => {
