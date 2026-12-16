@@ -513,5 +513,6 @@ document.querySelectorAll("a[data-wa]").forEach(a => { a.target = "_blank"; a.re
   await charger(); lirePanier(); afficher(); ouverture(); ecran();
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
 </body>
 </html>
